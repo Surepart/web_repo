@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Graph Spectrum Visualizer</title>
+<style>
+    body {
+    background: #22242a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    font-family: Arial, sans-serif;
+}
+
+canvas {
+    background: #22242a;
+    border: none;
+    border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<input type="file" id="file" accept="audio/*" />
+<button id="play">Play</button>
+<canvas id="c"></canvas>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 600;
+canvas.height = 200;
+
+const audioCtx = new AudioContext();
+
+let source;
+let analyser;
+let dataArray;
+
+document.getElementById("file").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    const arrayBuffer = await file.arrayBuffer();
+    const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+    document.getElementById("play").onclick = () => play(audioBuffer);
+});
+
+function play(buffer) {
+    if (source) source.disconnect();
+
+    source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+
+    const bufferLength = analyser.frequencyBinCount;
+    dataArray = new Uint8Array(bufferLength);
+
+    source.connect(analyser);
+    analyser.connect(audioCtx.destination);
+
+    source.start();
+
+    draw();
+}
+
+function draw() {
+    requestAnimationFrame(draw);
+
+    if (!analyser) return;
+
+    analyser.getByteFrequencyData(dataArray);
+
+    // Background
+    ctx.fillStyle = "#22242a";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const graphLeft = 60;
+    const graphRight = canvas.width - 20;
+    const graphTop = 20;
+    const graphBottom = canvas.height - 40;
+
+    const graphWidth = graphRight - graphLeft;
+    const graphHeight = graphBottom - graphTop;
+
+    const labels = [
+        "18.200",
+        "18.000",
+        "17.800",
+        "17.600",
+        "17.400"
+    ];
+
+    for (let i = 0; i < 4; i++) {
+
+        const y = graphTop + (graphHeight / 3) * i;
+
+        // grid line
+        ctx.beginPath();
+        ctx.moveTo(graphLeft, y);
+        ctx.lineTo(graphRight, y);
+        ctx.stroke();
+
+        // label
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#cfd8dc";
+        ctx.fillText(labels[i], 8, y);
+    }
+
+    // Price labels
+    ctx.fillStyle = "#cfd8dc";
+    ctx.font = "14px Arial";
+
+    
+
+    // Time labels
+    ctx.fillText("00.00", graphLeft, canvas.height - 10);
+    ctx.fillText("04.00", graphLeft + graphWidth * 0.4, canvas.height - 10);
+    ctx.fillText("08.00", graphLeft + graphWidth * 0.75, canvas.height - 10);
+
+    // Line graph
+    const step = graphWidth / dataArray.length;
+
+    let lastX = graphLeft;
+    let lastY = graphBottom;
+    const finalY = lastY;
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#81c995";
+    ctx.lineWidth = 2;
+    const points = [];
+    for (let i = 0; i < dataArray.length; i++) {
+        const v = dataArray[i] / 255;
+
+        const x = graphLeft + i * step;
+        const y = graphBottom - (v * graphHeight);
+
+        if (i === 0)
+            ctx.moveTo(x, y);
+        else
+            ctx.lineTo(x, y);
+
+
+        lastX = x;
+        lastY = y;
+        points.push({ x, y });
+    }
+
+    ctx.stroke();
+
+    // Glow effect
+    ctx.shadowColor = "#81c995";
+    ctx.shadowBlur = 10;
+
+    // lock the final point explicitly
+    
+    // Last point
+    ctx.beginPath();
+    ctx.fillStyle = "#81c995";
+    ctx.arc(lastX, finalY, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    // Vertical guide line
+    ctx.strokeStyle = "rgba(255,255,255,0.2)";
+    ctx.setLineDash([3, 3]);
+
+    ctx.beginPath();
+    ctx.moveTo(lastX , graphTop);
+    ctx.lineTo(lastX, graphBottom);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+
+    // AREA FILL UNDER GRAPH
+
+    ctx.beginPath();
+
+    for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+
+        if (i === 0)
+            ctx.moveTo(p.x, p.y);
+        else
+            ctx.lineTo(p.x, p.y);
+    }
+
+    // Close shape to bottom
+    ctx.lineTo(points[points.length - 1].x, graphBottom);
+    ctx.lineTo(points[0].x, graphBottom);
+    ctx.closePath();
+
+    const gradient = ctx.createLinearGradient(
+        0,
+        graphTop,
+        0,
+        graphBottom
+    );
+
+    gradient.addColorStop(0, "rgba(129,201,149,0.35)");
+    gradient.addColorStop(0.5, "rgba(129,201,149,0.12)");
+    gradient.addColorStop(1, "rgba(129,201,149,0)");
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    // Tooltip
+   // const boxW = 130;
+   // const boxH = 34;
+
+   // ctx.fillStyle = "#252a36";
+   // ctx.fillRect(lastX - boxW - 10, lastY - 50, boxW, boxH);
+
+   // ctx.fillStyle = "white";
+  //  ctx.font = "bold 14px Arial";
+   // ctx.fillText("17.753,00", lastX - boxW + 5 - 10, lastY - 28);
+
+   // ctx.fillStyle = "#aab4be";
+   // ctx.fillText("10:30", lastX - 50, lastY - 28);
+}
+</script>
+
+</body>
+</html>

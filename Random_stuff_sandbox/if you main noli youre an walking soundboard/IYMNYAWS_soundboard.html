@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>If you main Noli you're an walking soundboard</title>
+    <style>
+    .boardbutton {
+        width: 200px;
+        height: 80px;
+        font-size: 18px;
+        margin: 5px;
+        cursor: pointer;
+    }
+    .boardbutton img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>If you main Noli you're an walking soundboard</h1>
+    
+
+    <button class="boardbutton" onclick="playSound('sounds/damnDaniel.mp3')">  <img src="img/damndaniel.jpeg"> <span>damn daniel</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/explosion.mp3')">  <img src="img/kirakira.webp"> <span>Explosion</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/GETOUT.mp3')">  <img src="img/GETOUT.webp"> <span>GET OUT</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/sike.mp3')">  <img src="img/placeholder.jpeg"> <span>SIKEEEEE!!!</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/goddayum.mp3')">  <img src="img/placeholder.jpeg"> <span>gah Dayum</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/Dialup.mp3')">  <img src="img/placeholder.jpeg"> <span>dial Up</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/correct.mp3')">  <img src="img/placeholder.jpeg"> <span>Correct</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/amarillo.mp3')">  <img src="img/placeholder.jpeg"> <span>amarillo</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/Alarm.mp3')">  <img src="img/placeholder.jpeg"> <span>Alarm</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/ahh.mp3')">  <img src="img/placeholder.jpeg"> <span>ahh~</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/mibombo.mp3')">  <img src="img/placeholder.jpeg"> <span>Mi BOMBO</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/fah.ogg')">  <img src="img/placeholder.jpeg"> <span>FAH!!!</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/bababooey.mp3')">  <img src="img/placeholder.jpeg"> <span>bababooey</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/metal.mp3')">  <img src="img/placeholder.jpeg"> <span>Metal Pipe</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/dayum.mp3')">  <img src="img/placeholder.jpeg"> <span>CLank DAYUM!</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/skeleton.mp3')">  <img src="img/placeholder.jpeg"> <span>Skeleton shield</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/table.mp3')">  <img src="img/placeholder.jpeg"> <span>oh no our table</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/vineboom.mp3')">  <img src="img/placeholder.jpeg"> <span>vineboom</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/wetfart.mp3')">  <img src="img/placeholder.jpeg"> <span>Wet Fart</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/rizz.mp3')">  <img src="img/placeholder.jpeg"> <span>Rizz</span> </button>
+    <button class="boardbutton" onclick="playSound('sounds/djhrnyonthebeat.ogg')">  <img src="img/placeholder.jpeg"> <span>djhrnyonthebeat</span> </button>
+    
+    <button class="boardbutton" onclick="playSound('sounds/placeholder.mp3')">  <img src="img/placeholder.jpeg"> <span>PlaceHolder</span> </button>
+    
+    
+    <script>
+        function playSound(file) {
+            const audio = new Audio(file);
+            audio.play();
+        }
+    </script>
+
+</body>
+</html>
