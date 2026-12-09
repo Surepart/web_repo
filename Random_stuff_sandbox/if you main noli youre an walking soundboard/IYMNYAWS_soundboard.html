@@ -17,14 +17,20 @@
             vertical-align: middle;
             margin-right: 8px;
         }
+    .soundboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 200px);
+        gap: 10px;
+    }
     </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.5, maximum-scale=1.0, user-scalable=no">
 </head>
 <body>
 
     <h1>If you main Noli you're an walking soundboard</h1>
     
-
-    <button class="boardbutton" onclick="playSound('sounds/damnDaniel.mp3')">  <img src="img/damndaniel.jpeg"> <span>damn daniel</span> </button>
+    <div class="soundboard">
+        <button class="boardbutton" onclick="playSound('sounds/damnDaniel.mp3')">  <img src="img/damndaniel.jpeg"> <span>damn daniel</span> </button>
     <button class="boardbutton" onclick="playSound('sounds/explosion.mp3')">  <img src="img/kirakira.webp"> <span>Explosion</span> </button>
     <button class="boardbutton" onclick="playSound('sounds/GETOUT.mp3')">  <img src="img/GETOUT.webp"> <span>GET OUT</span> </button>
     <button class="boardbutton" onclick="playSound('sounds/sike.mp3')">  <img src="img/placeholder.jpeg"> <span>SIKEEEEE!!!</span> </button>
@@ -45,8 +51,10 @@
     <button class="boardbutton" onclick="playSound('sounds/wetfart.mp3')">  <img src="img/placeholder.jpeg"> <span>Wet Fart</span> </button>
     <button class="boardbutton" onclick="playSound('sounds/rizz.mp3')">  <img src="img/placeholder.jpeg"> <span>Rizz</span> </button>
     <button class="boardbutton" onclick="playSound('sounds/djhrnyonthebeat.ogg')">  <img src="img/placeholder.jpeg"> <span>djhrnyonthebeat</span> </button>
-    
+
     <button class="boardbutton" onclick="playSound('sounds/placeholder.mp3')">  <img src="img/placeholder.jpeg"> <span>PlaceHolder</span> </button>
+    </div>
+    
     
     
     <script>
